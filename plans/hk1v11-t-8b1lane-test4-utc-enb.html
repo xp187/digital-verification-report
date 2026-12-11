@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_8b1lane_TEST4_UTC_ENB 验证计划</title><style>body{max-width:920px;margin:24px auto;padding:0 18px;line-height:1.7;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#172033;background:#f6f8fb}header,main{background:white;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3}h1,h2,h3{color:#075fa6}table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:5px}pre{overflow:auto}</style></head><body><header><h1>t_8b1lane_TEST4_UTC_ENB · 验证计划</h1><p>来源：HK1V11_top_20261204/tests/t_8b1lane_TEST4_UTC_ENB/VERIFICATION_PLAN.md</p><a href="hk1v11-t-8b1lane-test4-utc-enb.md" download>下载 Markdown</a></header><main><h1>TEST4（UTC_ENB）短编码验证计划</h1>
+<blockquote>
+<p>三帧更新：按用户要求，实际发送三帧固定像素图像。Frame 0 不注错、TEST4=0；Frame 1 在有效图像期间注错、TEST4=1；Frame 2 在有效图像期间注入相同错误、TEST4=0。为让第三帧完整发送，测试暂时 force UTC_RST_REQ=0，不覆盖 UTC 引起的复位或失锁。以下旧的分组复位描述不适用于此版本。</p>
+<p>实施更新：Frame 1 和 Frame 2 在第 4 行有效数据期间，将接收端 BUFFER_I.INDATA_SYNC_D1 强制为 0 持续 8 个接收时钟，错误经过原有延迟流水线进入短编码检测器；不再 force UTC 检测器内部错误条件。注错起点相对 PIX_DATA_START 计数，需通过仿真波形确认其与发送端数据序号的对应关系。</p>
+</blockquote>
+<h2>验证目标</h2>
+<p>验证单芯片短编码模式下，TEST4 对 UTC 检测的使能控制：TEST4=0 使能，TEST4=1 关闭。验证只比较相同输入下的最终 UTC 检测结果，不逐拍检查内部计数或其他中间信号。</p>
+<h2>验证依据与范围</h2>
+<ul>
+<li>IO 表 <code>HK1V11_IP_Spec_IO_20261203.xlsx</code> 的 DATA_IO 第 11 行：TEST4 为 UTC_ENB 输入，0 为 enable，1 为 disable，对应数字输入 <code>UTC_ENB_I</code>。</li>
+<li>环境版本：<code>E:\projects\HK1V11\HK1V11_top_20261204</code>；参考 <code>tests/t_8b1lane_unlock_utc</code> 的短编码 <code>utc_test_en</code> 注错流程。</li>
+<li>单颗 driver、<code>SP=1</code>（短编码）；固定 <code>R_UTC=2'b10</code>。当前本地 RTL 将此档 UTC 门限设为 2，此数值作为本次激励配置，实际编译 RTL 和规格仍需核对。</li>
+<li>所有场景使用相同的图像、链路参数与寄存器配置；只切换 TEST4 和是否注错。UTC 检测之外的图像比较不作为本 case 的通过条件。</li>
+</ul>
+<h2>TEST4 连接前提</h2>
+<p>当前 <code>tb/chip_tb_top.sv</code> 将 TEST4 与其他引脚共同连接至 <code>supply0 iodata0</code>。实施 case 时应给 driver0 的 TEST4 单独连接可控信号，默认值为 0；不能 force 或改变共享 <code>iodata0</code>，以免影响其他引脚。切换前确认所用模拟宏模型是否能将 TEST4 电平传至 <code>u_HK1V11.UTC_ENB_I</code>。</p>
+<ul>
+<li><strong>完整 pin 通路</strong>：实际模拟宏模型传递 TEST4 到 <code>UTC_ENB_I</code>，从 TEST4 端驱动 0/1，并检查两处电平一致。</li>
+<li><strong>数字功能替代</strong>：若宏模型不驱动 <code>UTC_ENB_I</code>，使用明确标识的 testbench 桥接将独立 TEST4 信号映射到 <code>UTC_ENB_I</code>；不固定 force 为 0。此结果只能证明数字功能，不能作为实际模拟宏 pin 通路通过的证据。确认宏模型支持后应取消桥接并复测。</li>
+</ul>
+<h2>测试场景</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th style="text-align: right;">TEST4</th>
+<th>激励</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 正常对照</td>
+<td style="text-align: right;">0</td>
+<td>先完成 reset 和 training，发送正常数据，不注入 UTC 错误</td>
+<td>规定观察窗口内 <code>UTC_ERR</code> 始终为 0</td>
+</tr>
+<tr>
+<td>B UTC 使能</td>
+<td style="text-align: right;">0</td>
+<td>从干净状态训练后，发送一组达到门限的短编码 UTC 错误</td>
+<td>注错窗口内观察到 <code>UTC_ERR=1</code>，未观察到则报错</td>
+</tr>
+<tr>
+<td>C UTC 关闭</td>
+<td style="text-align: right;">1</td>
+<td>从干净状态训练后，发送与场景 B 相同的错误：位置、数量和数据一致</td>
+<td>整段注错及响应观察窗口内 <code>UTC_ERR</code> 始终为 0；1、X、Z 均失败</td>
+</tr>
+</tbody>
+</table>
+<p>场景 B/C 使用同一段注错序列，确保 B 的正向触发和 C 的负向检查具有可比性。可复用 <code>env_cfg.utc_test_en</code> 注错，但该现有激励在 frame 4/5 有固定位置与数量：实施前需固定 <code>R_UTC</code> 并确认实际发送的错误确实达到指定门限，B 的触发结果是有效性证明。若注错无法稳定触发，应修正激励，不得 force 错误标志或计数器制造结果。</p>
+<h2>执行步骤</h2>
+<ol>
+<li>设置短编码、单芯片、固定门限；关闭与本验证无关的图像和模拟输出比较。保持 <code>UTC_EN_AUTO_EQ</code> 处于允许检测的条件，确保不会屏蔽 TEST4 效果。</li>
+<li>场景 A：TEST4=0，复位并训练至 LOCK，发送正常数据，检查 <code>UTC_ERR</code> 在完整观察窗口为 0。</li>
+<li>场景 B：TEST4=0，从干净状态训练后注错，在有限超时内等待 <code>UTC_ERR=1</code>。错误可能触发失锁；触发后不要求当前图像继续完成。</li>
+<li>场景 C：先复位或按项目现有流程确保错误状态清零，再设置 TEST4=1，重新训练至 LOCK；发送与 B 完全相同的错误并持续观察 <code>UTC_ERR=0</code>。确认激励确实发送完成，不能因提前结束或超时误判通过。</li>
+<li>三组均完成后结束仿真；超时、X/Z、漏发激励或缺少任一场景都应报错。</li>
+</ol>
+<h2>检查和波形</h2>
+<ul>
+<li>自动判定仅包括 TEST4/数字输入电平传递、LOCK 达成、各场景 <code>UTC_ERR</code> 结果和激励完成情况。</li>
+<li>推荐保留 <code>TEST4</code>、<code>u_HK1V11.UTC_ENB_I</code>、<code>LC_CHPI_DECODE.UTC_ERR</code>、LOCK；<code>UTC_EN_AUTO_EQ</code> 作为条件确认或失败调试信号，不做逐拍检查。</li>
+<li>不 force UTC 错误、计数器、LOCK 或错误复位请求。若为保证观察而需要额外屏蔽复位，应单独说明其用途和覆盖限制。</li>
+</ul>
+<h2>通过标准和限制</h2>
+<p>场景 A/B/C 均按预期完成，B 和 C 实际注入相同错误；输出无 UVM_ERROR/UVM_FATAL，且完成报告能区分真实模拟宏通路与 testbench 桥接。桥接版本不计为真实 pad 通路通过。</p>
+<p>本文件仅为验证计划；case 代码、模拟宏实际连接、服务器 VCS/UVM 编译和仿真均待实施。其他芯片、多芯片、长编码和全部门限扫描不在本 case 范围内。</p></main></body></html>

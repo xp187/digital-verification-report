@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_reg_i2c_unlock_rst · Verification plan</title><style>:root{font-family:system-ui,"Microsoft YaHei",sans-serif}body{max-width:920px;margin:24px auto;padding:0 18px 60px;line-height:1.7;color:#172033;background:#f6f8fb}header,main{background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3;border-color:#a7ceca}h1,h2,h3{line-height:1.4;color:#075fa6}a.button{display:inline-block;background:#17615d;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px}pre{overflow:auto;background:#edf2f7;padding:12px;border-radius:6px}code{font-family:Consolas,monospace}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #cbd5e1;padding:5px 9px;text-align:left}li{margin:.25em 0}</style></head><body><header><h1>t_reg_i2c_unlock_rst · 验证计划附件</h1><p>来源：tests/t_reg_i2c_unlock_rst/t_reg_i2c_unlock_rst.sv; reg_defines_i2c.svh</p><a class="button" href="hk1v11-t-reg-i2c-unlock-rst.md" download="t_reg_i2c_unlock_rst_VERIFICATION_PLAN.md">下载 Markdown</a></header><main><h1>t_reg_i2c_unlock_rst 验证计划</h1>
+<h2>验证目标</h2>
+<p>验证寄存器在 I2C 解锁后写入，再将 <code>cr_done_lane</code> 拉低触发 unlock reset 时，各地址按 <code>unlock_rst_value</code> 或 reset 保持规则返回预期值。</p>
+<h2>激励与检查</h2>
+<ol>
+<li>写 enable key 0x5A/0xA5 和密码 0x72；对源码范围内 <code>reg_mask!=0</code> 的可写寄存器写入 mask 后反向 reset 值并读回。</li>
+<li>force <code>chip_tb_top.u_HK1V11.cr_done_lane=0</code>，对地址段 0x00–0x3F、0x40–0x4F、0x50–0xEF 按各段源码期望执行 readback。</li>
+<li>恢复 unlock 状态并重新写入 enable key/密码，遍历有效地址与 <code>unlock_rst_value</code> 比较。</li>
+</ol>
+<h2>通过判据与范围</h2>
+<p>每项读回与当前源码对应的 <code>wdata</code>、<code>rst_value</code> 或 <code>unlock_rst_value</code> 相符；特殊地址 0x30/0x34 和 mask=0 地址按源码排除。I2C compare 失败应报 UVM_ERROR。需结合日志确认强制信号阶段和 reset 前后阶段均执行完成。</p>
+<h2>依据</h2>
+<p><code>t_reg_i2c_unlock_rst.sv</code> 和 <code>reg_defines_i2c.svh</code>。此附件仅描述现有 test 源码，不宣称仿真已通过。</p></main></body></html>

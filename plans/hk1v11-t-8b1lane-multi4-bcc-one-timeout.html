@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_8b1lane_multi4_bcc_one_timeout · Verification plan</title><style>:root{font-family:system-ui,"Microsoft YaHei",sans-serif}body{max-width:920px;margin:24px auto;padding:0 18px 60px;line-height:1.7;color:#172033;background:#f6f8fb}header,main{background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3;border-color:#a7ceca}h1,h2,h3{line-height:1.4;color:#075fa6}a.button{display:inline-block;background:#17615d;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px}pre{overflow:auto;background:#edf2f7;padding:12px;border-radius:6px}code{font-family:Consolas,monospace}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #cbd5e1;padding:5px 9px;text-align:left}li{margin:.25em 0}</style></head><body><header><h1>t_8b1lane_multi4_bcc_one_timeout · 验证计划附件</h1><p>来源：tests/t_8b1lane_multi4_bcc_one_timeout/t_8b1lane_multi4_bcc_one_timeout.sv; multi4_base.sv; multi4_checker.sv</p><a class="button" href="hk1v11-t-8b1lane-multi4-bcc-one-timeout.md" download="t_8b1lane_multi4_bcc_one_timeout_VERIFICATION_PLAN.md">下载 Markdown</a></header><main><h1>t_8b1lane_multi4_bcc_one_timeout 验证计划</h1>
+<h2>验证目标</h2>
+<p>验证四颗 HK1V11 共用 BCC3 时，driver0 出现一次 BCC 接收超时/输入卡低故障后停止后续 CT 发送；其余三颗仍完成 EQ 配置、接收广播 Start Training 并完成图像 sequence。</p>
+<h2>激励流程</h2>
+<ol>
+<li>配置四颗 DUT 共用 BCC3，按顺序分配 SDID 21–24。</li>
+<li>chip0 等待 VCOM detect 后将其 BCC3_I 强制为低 55 us，确认 AUTO_EQ_PERIOD 已拉低，再释放故障并关闭该 driver 的 continuous CT。</li>
+<li>chip1–3 各执行 EQ sweep 与 training packet；确认三颗均完成准备后，只广播一次 Start Training。</li>
+<li>仅对 chip1–3 启动共享 BCC 图像 sequence；chip0 不进入本场景图像发送。</li>
+</ol>
+<h2>检查点与通过判据</h2>
+<ul>
+<li>故障注入须在 100 us 等待上限内观察到 driver0 VCOM detect；55 us 后 AUTO_EQ_PERIOD 必须为低，否则 UVM_FATAL。</li>
+<li>shared BCC monitor 对共享总线只检查一次；BCC checker 仅在 chip0 开启，其余三个 BCC monitor 被替换为空闲 monitor，避免同一总线重复计数。</li>
+<li>三个 peer DUT 完成 EQ sweep，broadcast 前 <code>prepared == 4'b1110</code> 且 APAD pulldown 已释放。</li>
+<li>广播后 chip1–3 的图像 sequence 均返回。按源码配置，chip0 的 data-merge、digital-top、analog checker 关闭；本计划不将 chip0 的图像数据列为通过条件。</li>
+<li>检查源码当前开启的 BCC 检查、时序完成/sequence 返回及 UVM_ERROR/FATAL。仿真执行结果须单独记录；本附件不是运行结果。</li>
+</ul>
+<h2>依据与范围</h2>
+<p>依据 <code>t_8b1lane_multi4_bcc_one_timeout.sv</code> 的 <code>inject_driver0_fault()</code>、<code>bcc_sweep_eq_with_training_packet()</code>、广播和 image sequence，以及 <code>multi4_base.sv</code> / <code>multi4_checker.sv</code> 实际配置。此计划不改动激励、checker、case 记录或波形。</p></main></body></html>

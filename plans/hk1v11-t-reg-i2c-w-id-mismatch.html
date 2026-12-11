@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_reg_i2c_w_id_mismatch · Verification plan</title><style>:root{font-family:system-ui,"Microsoft YaHei",sans-serif}body{max-width:920px;margin:24px auto;padding:0 18px 60px;line-height:1.7;color:#172033;background:#f6f8fb}header,main{background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3;border-color:#a7ceca}h1,h2,h3{line-height:1.4;color:#075fa6}a.button{display:inline-block;background:#17615d;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px}pre{overflow:auto;background:#edf2f7;padding:12px;border-radius:6px}code{font-family:Consolas,monospace}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #cbd5e1;padding:5px 9px;text-align:left}li{margin:.25em 0}</style></head><body><header><h1>t_reg_i2c_w_id_mismatch · 验证计划附件</h1><p>来源：tests/t_reg_i2c_w_id_mismatch/t_reg_i2c_w_id_mismatch.sv; reg_defines_i2c.svh</p><a class="button" href="hk1v11-t-reg-i2c-w-id-mismatch.md" download="t_reg_i2c_w_id_mismatch_VERIFICATION_PLAN.md">下载 Markdown</a></header><main><h1>t_reg_i2c_w_id_mismatch 验证计划</h1>
+<h2>验证目标</h2>
+<p>验证向错误 I2C device ID 0x37 写入时，不应改变目标 ID 0x70 下读取到的寄存器内容。</p>
+<h2>激励与检查</h2>
+<ol>
+<li>向 enable controller 0x62 写入 key 0x5A/0xA5。</li>
+<li>向密码地址 0x30 使用错误 ID 0x37 写 0x00，再通过正确 ID 0x70 读取并与 test 预期 0x72 比较。</li>
+<li>对 0x00–0xEF 中 <code>reg_mask!=0</code>、排除 0x30/0x34 的地址，通过错误 ID 写入 mask 后反向 reset 值，再从正确 ID 读回；当前源码将期望值设为 0xFF。</li>
+</ol>
+<h2>通过判据与范围</h2>
+<p>所有从正确 ID 读取的值符合源码指定 expected value，且无 I2C compare UVM_ERROR。应按 <code>reg_mask</code> 和排除地址解释结果；此 case 关闭图像数据 checker，不把视频路径纳入覆盖。</p>
+<h2>依据</h2>
+<p><code>t_reg_i2c_w_id_mismatch.sv</code> 的 <code>devid=7'h70</code>、<code>devid1=7'h37</code> 和 <code>check_i2c</code>。</p></main></body></html>

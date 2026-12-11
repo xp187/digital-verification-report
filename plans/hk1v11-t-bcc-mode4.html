@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_bcc_mode4 验证计划</title><style>body{max-width:920px;margin:24px auto;padding:0 18px;line-height:1.7;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#172033;background:#f6f8fb}header,main{background:white;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3}h1,h2,h3{color:#075fa6}table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:5px}pre{overflow:auto}</style></head><body><header><h1>t_bcc_mode4 · 验证计划</h1><p>来源：HK1V11_top_20261204/tests/t_bcc_mode4/t_bcc_mode4.sv</p><a href="hk1v11-t-bcc-mode4.md" download>下载 Markdown</a></header><main><h1>t_bcc_mode4 验证计划</h1>
+<h2>目标</h2>
+<p>验证 BCC ID 参数不匹配场景及后续 EQ 扫描、训练结果和 BCC3 训练脉冲。</p>
+<h2>流程与检查</h2>
+<ol>
+<li>调用 <code>bcc_assign_id(5'b10101, 5'b11000)</code>，检查 ID 分配响应及 scoreboard 的 ID 判定；实际协议字段解释以 sequence 定义为准。</li>
+<li>按 EQ 步长 7 扫描，发送 training packet 并请求训练结果；应用最后一档 EQ。</li>
+<li>PULLBCC_LOW_TIME 强制为 500，发送 Start Training；检查 BCC3 拉低延迟和持续时间均为 25 us、容差 10 us，释放高电平超时 35 us。</li>
+</ol>
+<h2>判定与范围</h2>
+<p>响应满足当前 sequence 和 scoreboard 期望，脉冲时序符合 checker 且无相关 UVM_ERROR/FATAL。当前流程等待 ID 分配响应，不能将该场景直接解释为“不应收到任何响应”。</p></main></body></html>

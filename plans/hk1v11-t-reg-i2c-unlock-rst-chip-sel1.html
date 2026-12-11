@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_reg_i2c_unlock_rst_chip_sel1 · Verification plan</title><style>:root{font-family:system-ui,"Microsoft YaHei",sans-serif}body{max-width:920px;margin:24px auto;padding:0 18px 60px;line-height:1.7;color:#172033;background:#f6f8fb}header,main{background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3;border-color:#a7ceca}h1,h2,h3{line-height:1.4;color:#075fa6}a.button{display:inline-block;background:#17615d;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px}pre{overflow:auto;background:#edf2f7;padding:12px;border-radius:6px}code{font-family:Consolas,monospace}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #cbd5e1;padding:5px 9px;text-align:left}li{margin:.25em 0}</style></head><body><header><h1>t_reg_i2c_unlock_rst_chip_sel1 · 验证计划附件</h1><p>来源：tests/t_reg_i2c_unlock_rst_chip_sel1/t_reg_i2c_unlock_rst_chip_sel1.sv; reg_defines_i2c.svh</p><a class="button" href="hk1v11-t-reg-i2c-unlock-rst-chip-sel1.md" download="t_reg_i2c_unlock_rst_chip_sel1_VERIFICATION_PLAN.md">下载 Markdown</a></header><main><h1>t_reg_i2c_unlock_rst_chip_sel1 验证计划</h1>
+<h2>验证目标</h2>
+<p>验证 CHIP_SEL=1 变体在 I2C 解锁、<code>cr_done_lane</code> 拉低以及 unlock reset 后的寄存器读回行为。</p>
+<h2>激励与检查</h2>
+<ol>
+<li>按 case 写入 enable key 0x5A/0xA5 和密码 0x72，并对有效地址执行受 mask 限制的写入/读回。</li>
+<li>force <code>cr_done_lane=0</code> 后，按 case 实际地址分段读取，分别对照 <code>wdata</code> 或 reset value。</li>
+<li>按源码恢复 unlock/reset 阶段，并核对 <code>unlock_rst_value</code> 映射。</li>
+</ol>
+<h2>通过判据与范围</h2>
+<p>所有源码纳入的有效地址比较均匹配，特殊地址与 mask=0 地址按 test 排除，且无 I2C compare UVM_ERROR。仅描述 CHIP_SEL=1 这份测试的实际范围；图像 checker 未启用，不纳入结论。</p>
+<h2>依据</h2>
+<p><code>t_reg_i2c_unlock_rst_chip_sel1.sv</code> 与其寄存器映射 include。</p></main></body></html>

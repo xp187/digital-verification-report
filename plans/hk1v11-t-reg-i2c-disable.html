@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_reg_i2c_disable · Verification plan</title><style>:root{font-family:system-ui,"Microsoft YaHei",sans-serif}body{max-width:920px;margin:24px auto;padding:0 18px 60px;line-height:1.7;color:#172033;background:#f6f8fb}header,main{background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3;border-color:#a7ceca}h1,h2,h3{line-height:1.4;color:#075fa6}a.button{display:inline-block;background:#17615d;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px}pre{overflow:auto;background:#edf2f7;padding:12px;border-radius:6px}code{font-family:Consolas,monospace}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #cbd5e1;padding:5px 9px;text-align:left}li{margin:.25em 0}</style></head><body><header><h1>t_reg_i2c_disable · 验证计划附件</h1><p>来源：tests/t_reg_i2c_disable/t_reg_i2c_disable.sv; cfg_frame_all_checks_chip0_default.sv</p><a class="button" href="hk1v11-t-reg-i2c-disable.md" download="t_reg_i2c_disable_VERIFICATION_PLAN.md">下载 Markdown</a></header><main><h1>t_reg_i2c_disable 验证计划</h1>
+<h2>验证目标</h2>
+<p>检查本 case 写入 I2C 控制地址 0xF0/0xF1 的 <code>0x55/0xAA</code> 后，配置状态及默认配置检查是否符合当前 test 的预期。</p>
+<h2>激励与检查</h2>
+<ol>
+<li>等待 100 us 后向 device 0x62 的 0xF0 写 0x55、0xF1 写 0xAA。</li>
+<li>按 <code>reg_mask</code> 遍历 0x00–0xEF 可写地址，写入经 mask 处理的反向 reset 值。</li>
+<li>执行 <code>cfg_frame_all_checks_chip0_default.sv</code>，由 <code>check_cfg_signal</code> 比较实际配置和 default include 中的期望值。</li>
+</ol>
+<h2>通过判据与范围</h2>
+<p>生成的 CHIP0 default 配置检查全部匹配且无 UVM_ERROR/FATAL。注意此源码在反向写寄存器循环中没有执行 I2C readback；不要把逐地址读回验证写成已覆盖。I2C enable/disable 的语义及 0x55/0xAA 解码依当前 RTL/spec 定义。</p>
+<h2>依据</h2>
+<p><code>t_reg_i2c_disable.sv</code>、<code>reg_defines_i2c.svh</code> 和默认配置 include。</p></main></body></html>

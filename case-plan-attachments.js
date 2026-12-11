@@ -9,6 +9,10 @@
     return node;
   }
 
+  function caseNameKey(value) {
+    return String(value || "").trim().toLowerCase();
+  }
+
   async function start() {
     const list = document.querySelector("#caseList");
     if (!list) return;
@@ -19,6 +23,17 @@
       throw new Error("Plan manifest format is invalid");
     }
     const plans = new Map(manifest.attachments.map(item => [item.caseId, item]));
+    const plansByName = new Map();
+    const duplicateNames = new Set();
+    for (const plan of manifest.attachments) {
+      const key = caseNameKey(plan.name);
+      if (!key || plansByName.has(key)) {
+        duplicateNames.add(key);
+        plansByName.delete(key);
+      } else if (!duplicateNames.has(key)) {
+        plansByName.set(key, plan);
+      }
+    }
     if (Array.isArray(manifest.unlinkedPlans) && manifest.unlinkedPlans.length) {
       const registerLink = document.querySelector(".register-side-link");
       if (registerLink && !document.querySelector(".case-plan-library-link")) {
@@ -32,7 +47,9 @@
 
     function decorate() {
       for (const card of list.querySelectorAll(".case-card")) {
-        const plan = plans.get(card.dataset.caseId);
+        const caseName = card.querySelector(".case-name")?.textContent;
+        const plan = plans.get(card.dataset.caseId) ||
+          (!duplicateNames.has(caseNameKey(caseName)) && plansByName.get(caseNameKey(caseName)));
         if (!plan) continue;
         const grid = card.querySelector(".detail-grid");
         const existing = card.querySelector(".case-plan-attachment");

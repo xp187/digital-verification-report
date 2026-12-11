@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_reg_i2c_rst_chip_sel1 · Verification plan</title><style>:root{font-family:system-ui,"Microsoft YaHei",sans-serif}body{max-width:920px;margin:24px auto;padding:0 18px 60px;line-height:1.7;color:#172033;background:#f6f8fb}header,main{background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3;border-color:#a7ceca}h1,h2,h3{line-height:1.4;color:#075fa6}a.button{display:inline-block;background:#17615d;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px}pre{overflow:auto;background:#edf2f7;padding:12px;border-radius:6px}code{font-family:Consolas,monospace}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #cbd5e1;padding:5px 9px;text-align:left}li{margin:.25em 0}</style></head><body><header><h1>t_reg_i2c_rst_chip_sel1 · 验证计划附件</h1><p>来源：tests/t_reg_i2c_rst_chip_sel1/t_reg_i2c_rst_chip_sel1.sv; reg_defines_i2c.svh</p><a class="button" href="hk1v11-t-reg-i2c-rst-chip-sel1.md" download="t_reg_i2c_rst_chip_sel1_VERIFICATION_PLAN.md">下载 Markdown</a></header><main><h1>t_reg_i2c_rst_chip_sel1 验证计划</h1>
+<h2>验证目标</h2>
+<p>在 CHIP_SEL=1 版本的 I2C reset case 中核对有效寄存器读值与 reset 映射。</p>
+<h2>激励与检查</h2>
+<ol>
+<li>按 test 源码设置 I2C enable key 0xF0=0x5A、0xF1=0xA5，并写入密码地址 0x30=0x72。</li>
+<li>遍历该 test 实际纳入的寄存器地址，使用 <code>reg_mask</code> 及 <code>rst_value</code> 执行 I2C readback 比较。</li>
+<li>逐项通过 <code>check_i2c</code> 对照 expected reset value。</li>
+</ol>
+<h2>通过判据与范围</h2>
+<p>所有当前 test 循环实际覆盖的地址比较匹配，无 I2C compare UVM_ERROR。此文件关闭 data_merge、digital_top、chopper、analog checker；只据 I2C register readback 判断。本附件使用芯片选择为1的 case 变体，不据此推断 CHIP_SEL=0 与1 的寄存器集合完全相同。</p>
+<h2>依据</h2>
+<p><code>t_reg_i2c_rst_chip_sel1.sv</code> 和寄存器定义 include。地址范围以该源文件循环为准。</p></main></body></html>

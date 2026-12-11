@@ -552,6 +552,302 @@
       "source": "HK1V11_top_20261027 + HK1V11_Register_20261102",
       "sha256": "55ef3e1f77d90ad9a0a0a695c5b4de3e5d556f90a140f971a954fcb1fc1cef1a",
       "bytes": 3852
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-multi4-bcc-one-timeout",
+      "name": "t_8b1lane_multi4_bcc_one_timeout",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "137a255fcf40c157579b453465953cadf1e02fe712d8db8f4430bf5f29fb888b",
+      "bytes": 1839
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-chpi-regw-chipsel0",
+      "name": "t_8b1lane_chpi_regw_chipsel0",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "92bc2b016f20d64b5e5fa69fa02f8e31b248c1d9328c2bab012b12952ecdded9",
+      "bytes": 1067
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-chpi-regw-chipsel1",
+      "name": "t_8b1lane_chpi_regw_chipsel1",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "f7fc9f5feab5c9403beca98ab6149ba0a5b6a8f642aac27e4253edfbc014a124",
+      "bytes": 1067
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-chpi-regw-password-mismatch",
+      "name": "t_8b1lane_chpi_regw_password_mismatch",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "31155e5bcc8462faf4a408f9872bd799216bd7040000a4647e37196376d9dc2f",
+      "bytes": 1086
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-eol-test12-0",
+      "name": "t_8b1lane_eol_test12_0",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "0fa3cd35fdec9f3132284d45790646e563da1e954df5eb1f5703d76ff665d5a1",
+      "bytes": 803
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-eol-test12-1",
+      "name": "t_8b1lane_eol_test12_1",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "0488fa20724c5e83209b276ee18048285d6b0b681501f986f2f34c641dbed97e",
+      "bytes": 755
+    },
+    {
+      "caseId": "hk1v11-t-reg-i2c-disable",
+      "name": "t_reg_i2c_disable",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "b729e882b96d39de464238b9d1bcbd3ed86e0c6944b79dbba7d8117fce63e162",
+      "bytes": 917
+    },
+    {
+      "caseId": "hk1v11-t-reg-i2c-enble-chpi",
+      "name": "t_reg_i2c_enble_chpi",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "c5807bb2545981cdb438c14811b2742cc650ad87e91f62642240033567d3b3ec",
+      "bytes": 837
+    },
+    {
+      "caseId": "hk1v11-t-reg-i2c-password-rw-match",
+      "name": "t_reg_i2c_password_rw_match",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "698fe262b8ae54e9493467226b9ad45e665fa3738c1f895bb6269d601ade67e3",
+      "bytes": 871
+    },
+    {
+      "caseId": "hk1v11-t-reg-i2c-password-rw-mismatch",
+      "name": "t_reg_i2c_password_rw_mismatch",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "fe0cb5d75bcca60f4a4d729e33d0db6040779a4d80e1b4ade42d7e52b43b58e7",
+      "bytes": 1048
+    },
+    {
+      "caseId": "hk1v11-t-reg-i2c-rst",
+      "name": "t_reg_i2c_rst",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "bc68977b0d6a72afeee05ad6cb0d96f63b109abf6709532541ee1bc5a51d6294",
+      "bytes": 743
+    },
+    {
+      "caseId": "hk1v11-t-reg-i2c-rst-chip-sel1",
+      "name": "t_reg_i2c_rst_chip_sel1",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "3a07e8bb97061d739d75983760554fa51c3a6c3ce998c1566a607f719c0f3837",
+      "bytes": 911
+    },
+    {
+      "caseId": "hk1v11-t-reg-i2c-unlock-rst",
+      "name": "t_reg_i2c_unlock_rst",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "fb896ba46b64702139f4f12ecb9cc9ff261c27dd3e509ea7fdf554e6d13e6ff0",
+      "bytes": 1080
+    },
+    {
+      "caseId": "hk1v11-t-reg-i2c-unlock-rst-chip-sel1",
+      "name": "t_reg_i2c_unlock_rst_chip_sel1",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "276db8f843fd40d7fd07eb02dfed97c72cdfd1724e0d54c83bbdbf3a1eb38d41",
+      "bytes": 855
+    },
+    {
+      "caseId": "hk1v11-t-reg-i2c-w-id-mismatch",
+      "name": "t_reg_i2c_w_id_mismatch",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "f491f3ecdfe508e729f1c8260a8911e20d3c491a25c3bcfcfa9db881e1964e4f",
+      "bytes": 901
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-chpi-unlock-reset-chip0",
+      "name": "t_8b1lane_chpi_unlock_reset_chip0",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "b7e40ecf8a521334fa720e58869a794a4892c2f2b223c4d1c608270a3da98efd",
+      "bytes": 3010
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-chpi-unlock-reset-chip1",
+      "name": "t_8b1lane_chpi_unlock_reset_chip1",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "b7e40ecf8a521334fa720e58869a794a4892c2f2b223c4d1c608270a3da98efd",
+      "bytes": 3010
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-xon",
+      "name": "t_8b1lane_XON",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "849bef02a6ae65e0818cc96adddec90011df830bb879daa4159d7f2563b3bc69",
+      "bytes": 1493
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-aabb",
+      "name": "t_8b1lane_AABB",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "07840fedad05859026031102065c6d3084f98660754d96473c44295197019d40",
+      "bytes": 2223
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-ld-r",
+      "name": "t_8b1lane_LD_R",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "c5414429e1f6a844559145b584025240a680a666d674a1d6560a0891eb8529e4",
+      "bytes": 1903
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-ld-w",
+      "name": "t_8b1lane_LD_W",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "550105b83c9acd781ea10536ac173c729eb3c0b3dcca7a9e0bef3458fd012b0d",
+      "bytes": 3568
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-dbc-vbk-on",
+      "name": "t_8b1lane_DBC_VBK_ON",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "b568218c4514d1ae5a4ee1fbb6d8eeae48210520bf3d5cd712d854ee07d31fc6",
+      "bytes": 970
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-cs",
+      "name": "t_8b1lane_CS",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "429284a2b508d87f5fb75bbe5d22207c37b75f67ca869f065e1405718dcc4028",
+      "bytes": 3653
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-multi4",
+      "name": "t_8b1lane_multi4",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "749f15a80886674358faa765f1767b82fecc4bcac48b22fdb47cd8973c187ed8",
+      "bytes": 1543
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-ssfc0",
+      "name": "t_8b1lane_SSFC0",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "307dc8e245d30dd13963dc5513b05f1e91460ce3f4cc38ea12128d0bb6afd21f",
+      "bytes": 3070
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-tp-f-ahead",
+      "name": "t_8b1lane_TP_F_AHEAD",
+      "category": "historical",
+      "source": "HK1V11_top_20261204",
+      "sha256": "ed37b863ad0f23375c743866b779a5b497f61b27c0341bb552b11e386200ab35",
+      "bytes": 1696
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-test13-test14",
+      "name": "t_8b1lane_TEST13_TEST14",
+      "category": "current",
+      "source": "HK1V11_top_20261204",
+      "sha256": "3f1c01b8fff2889f8682d5b7408a0a026c17e0e6643e5c3e31da50c262ef9cfb",
+      "bytes": 2464
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-loop-sel",
+      "name": "t_8b1lane_LOOP_SEL",
+      "category": "current",
+      "source": "HK1V11_top_20261204/tests/t_8b1lane_LOOP_SEL/VERIFICATION_PLAN.md",
+      "sha256": "e231411fc41d4cf382f89eaaab5b763b5c363d76130c1ff24e4fb433340084bd",
+      "bytes": 3654
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-test11",
+      "name": "t_8b1lane_TEST11",
+      "category": "current",
+      "source": "HK1V11_top_20261204/tests/t_8b1lane_TEST11/VERIFICATION_PLAN.md",
+      "sha256": "37c78e93b543ebdc5fd2043b8ee3ef33d15865f27435c29bbcb17b8f89c64c38",
+      "bytes": 3110
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-test4-utc-enb",
+      "name": "t_8b1lane_TEST4_UTC_ENB",
+      "category": "current",
+      "source": "HK1V11_top_20261204/tests/t_8b1lane_TEST4_UTC_ENB/VERIFICATION_PLAN.md",
+      "sha256": "8b8add2209db1bf10812a70cb24b4b871198cd83bfa541852bf79b1a2f1baef7",
+      "bytes": 5347
+    },
+    {
+      "caseId": "hk1v11-t-8b1lane-test5-test6",
+      "name": "t_8b1lane_TEST5_TEST6",
+      "category": "current",
+      "source": "HK1V11_top_20261204/tests/t_8b1lane_TEST5_TEST6/VERIFICATION_PLAN.md",
+      "sha256": "c6a8fc9a109f15386d6afa1e2388d7ef9151eb91f657e35d5edccb3126e2ea2f",
+      "bytes": 3725
+    },
+    {
+      "caseId": "hk1v11-t-bcc-mode1",
+      "name": "t_bcc_mode1",
+      "category": "current",
+      "source": "HK1V11_top_20261204/tests/t_bcc_mode1/t_bcc_mode1.sv",
+      "sha256": "c4342634dad177d32b36f5f33036c397ff32d0d09e720c027a03e9b4ae722f5b",
+      "bytes": 810
+    },
+    {
+      "caseId": "hk1v11-t-bcc-mode2",
+      "name": "t_bcc_mode2",
+      "category": "current",
+      "source": "HK1V11_top_20261204/tests/t_bcc_mode2/t_bcc_mode2.sv",
+      "sha256": "5905596b8452a349ce3a8ec83beaa15555ecc31350cd8bb6db7216f200152b57",
+      "bytes": 681
+    },
+    {
+      "caseId": "hk1v11-t-bcc-mode2-420b",
+      "name": "t_bcc_mode2_420b",
+      "category": "current",
+      "source": "HK1V11_top_20261204/tests/t_bcc_mode2_420b/test_lib.sv and t_bcc_mode2",
+      "sha256": "1a8ea05df583cb9a8d3480a2d210f56ed1539c05890b9b6910faa063d12fd042",
+      "bytes": 775
+    },
+    {
+      "caseId": "hk1v11-t-bcc-mode3",
+      "name": "t_bcc_mode3",
+      "category": "current",
+      "source": "HK1V11_top_20261204/tests/t_bcc_mode3/t_bcc_mode3.sv",
+      "sha256": "712cd423097b7255d04cc312d1ff39b1903abd522424064194046c1bab7f0ea5",
+      "bytes": 734
+    },
+    {
+      "caseId": "hk1v11-t-bcc-mode4",
+      "name": "t_bcc_mode4",
+      "category": "current",
+      "source": "HK1V11_top_20261204/tests/t_bcc_mode4/t_bcc_mode4.sv",
+      "sha256": "94ddeb4a77c46a75de14e090df5cf432e1e3dcdb21b46339f68d133df1ca7ce0",
+      "bytes": 812
+    },
+    {
+      "caseId": "case-a",
+      "name": "t_8b2lane_PON_OPT_I1",
+      "category": "recovered",
+      "source": "现有网页记录",
+      "sha256": "a439c7a23776f2e8c90807710e0bddb2c9098392cf1b50bf565f33ac7b3a2cae",
+      "bytes": 735
     }
   ],
   "unlinkedPlans": [

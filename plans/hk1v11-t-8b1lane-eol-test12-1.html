@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_8b1lane_eol_test12_1 · Verification plan</title><style>:root{font-family:system-ui,"Microsoft YaHei",sans-serif}body{max-width:920px;margin:24px auto;padding:0 18px 60px;line-height:1.7;color:#172033;background:#f6f8fb}header,main{background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3;border-color:#a7ceca}h1,h2,h3{line-height:1.4;color:#075fa6}a.button{display:inline-block;background:#17615d;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px}pre{overflow:auto;background:#edf2f7;padding:12px;border-radius:6px}code{font-family:Consolas,monospace}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #cbd5e1;padding:5px 9px;text-align:left}li{margin:.25em 0}</style></head><body><header><h1>t_8b1lane_eol_test12_1 · 验证计划附件</h1><p>来源：tests/t_8b1lane_eol_test12_1/t_8b1lane_eol_test12_1.sv</p><a class="button" href="hk1v11-t-8b1lane-eol-test12-1.md" download="t_8b1lane_eol_test12_1_VERIFICATION_PLAN.md">下载 Markdown</a></header><main><h1>t_8b1lane_eol_test12_1 验证计划</h1>
+<h2>验证目标</h2>
+<p>验证 TEST12=1 时，本 case 监视的左右 LENB 完整脉冲被抑制。</p>
+<h2>激励与检查</h2>
+<ol>
+<li>启用本 case 的 EOL 检查窗口并 force <code>chip_tb_top.TEST12=1</code>。</li>
+<li>分别监视 <code>LENB_L</code>、<code>LENB_R</code> 的完整高低脉冲；仅在 <code>eol_check_window</code> 内计数。</li>
+<li>将左右两路完整 LENB 脉冲期望值设为 0。</li>
+</ol>
+<h2>通过判据与范围</h2>
+<p>检查窗口结束后左右计数均须为 0，否则输出 <code>EOL/CHECK</code> UVM_ERROR。该 case 关闭 data_merge、digital_top、chopper、analog checker，因此只覆盖本 test 的 EOL 脉冲检查；不据此声称图像数据比较通过。</p>
+<h2>依据</h2>
+<p><code>t_8b1lane_eol_test12_1.sv</code> 中的计数任务及 TEST12=1 检查。</p></main></body></html>

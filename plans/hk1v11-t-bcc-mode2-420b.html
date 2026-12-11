@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_bcc_mode2_420b 验证计划</title><style>body{max-width:920px;margin:24px auto;padding:0 18px;line-height:1.7;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#172033;background:#f6f8fb}header,main{background:white;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3}h1,h2,h3{color:#075fa6}table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:5px}pre{overflow:auto}</style></head><body><header><h1>t_bcc_mode2_420b · 验证计划</h1><p>来源：HK1V11_top_20261204/tests/t_bcc_mode2_420b/test_lib.sv and t_bcc_mode2</p><a href="hk1v11-t-bcc-mode2-420b.md" download>下载 Markdown</a></header><main><h1>t_bcc_mode2_420b 验证计划</h1>
+<h2>目标与配置</h2>
+<p>在 420b 配置下验证 BCC ID 分配、EQ 扫描及训练脉冲。此 case 的 test_lib 继承 <code>t_bcc_mode2</code>；分辨率、port 数和 CHIP_SEL 以本目录 user_def 与 cfg_frame 为准。</p>
+<h2>流程与检查</h2>
+<ol>
+<li>分配 SDID=21；按继承 sequence 的 EQ 步长 7 扫描，每档发送训练包并请求结果。</li>
+<li>应用最后 EQ 后发送 Start Training，检查协议应答以及 BCC3 拉低、持续和释放。</li>
+<li>继承 case 将 PULLBCC_LOW_TIME 强制为 500，checker 的低电平延迟、持续时间均为 25 us，容差 10 us，释放高电平超时 35 us。</li>
+</ol>
+<h2>判定</h2>
+<p>BCC 应答和时序符合启用的 checker，且无相关 UVM_ERROR/FATAL。继承 sequence 未调用训练后图像发送。</p></main></body></html>

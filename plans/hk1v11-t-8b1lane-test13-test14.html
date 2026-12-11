@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_8b1lane_TEST13_TEST14 · Verification plan</title><style>:root{font-family:system-ui,"Microsoft YaHei",sans-serif}body{max-width:920px;margin:24px auto;padding:0 18px 60px;line-height:1.7;color:#172033;background:#f6f8fb}header,main{background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3;border-color:#a7ceca}h1,h2,h3{line-height:1.4;color:#075fa6}a.button{display:inline-block;background:#17615d;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #cbd5e1;padding:5px 9px;text-align:left}code{font-family:Consolas,monospace}</style></head><body><header><h1>t_8b1lane_TEST13_TEST14 · 验证计划附件</h1><p>来源：HK1V11_top_20261204 测试计划与 testbench</p><a class="button" href="hk1v11-t-8b1lane-test13-test14.md" download="t_8b1lane_TEST13_TEST14_VERIFICATION_PLAN.md">下载 Markdown</a></header><main><h1>t_8b1lane_TEST13_TEST14 验证计划</h1>
+<h2>验证目标</h2>
+<p>验证 TEST13/TEST14 对应的 HIGH_PEAKING_SEL0/SEL1 选择输入，在四种选择组合下，将预期监控源送到数字输出 <code>TESTO_O1</code>。</p>
+<h2>连接与配置</h2>
+<ul>
+<li>按当前 IO 规格映射：TEST13 → HIGH_PEAKING_SEL0，TEST14 → HIGH_PEAKING_SEL1。</li>
+<li>testbench 中 <code>chip_tb_top.test13_drive/test14_drive</code> 分别接至主 DUT 的 TEST13/TEST14 引脚；检查数字侧选择值及 <code>TESTO_O1</code>。</li>
+<li>test 强制 <code>TESTO_EN_I=1</code> 使能监控输出。该 case 检查数字 <code>TESTO_O1</code>，不检查外部 TESTO1 pad 的模拟输出，也不验证模拟 high-peaking 性能。</li>
+</ul>
+<h2>场景与检查</h2>
+<table>
+<thead>
+<tr>
+<th>SEL1</th>
+<th>SEL0</th>
+<th>选择源</th>
+<th>检查方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td><code>STB_IO</code> 正常监控源</td>
+<td>源值为 0、1 时分别核对 <code>TESTO_O1</code></td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td><code>STB_IO</code> 正常监控源</td>
+<td>源值为 0、1 时分别核对，确认 SEL0 不改变该选择</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td><code>one_wr_flag</code></td>
+<td>观察完整上升沿和下降沿，核对输出分别为 1、0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td><code>UTC_FLAG</code></td>
+<td>核对 UTC_FLAG=0、1 时的输出</td>
+</tr>
+</tbody>
+</table>
+<h2>激励流程</h2>
+<ol>
+<li>按 case sequence 完成训练和帧配置，等待 sequence ready；停止默认 sequence，并保持监控输出使能。</li>
+<li>依次设置四种 SEL 组合。SEL1=0 时通过 <code>STB_IO</code> 的 0/1 值检查输出；SEL1=1、SEL0=0 时等待 case 激励产生 <code>one_wr_flag</code> 完整脉冲；SEL1=1、SEL0=1 时将选择器输入源 <code>UTC_FLAG</code> 临时设为 0、1 检查输出，检查后释放 force。</li>
+<li>每次输出检查在驱动变化后等待 248 ns，再由 <code>check_output</code> 延迟 2 ns 采样。全部检查应在 5 ms 总超时前结束，并释放 TEST13/14 与 TESTO_EN_I 的 force。</li>
+</ol>
+<h2>通过判据与范围</h2>
+<ul>
+<li>四种选择组合均选中表中对应源；所有 <code>TESTO_O1</code> 比较无 mismatch。</li>
+<li><code>one_wr_flag</code> 必须观察到完整高、低电平，否则报 <code>HP</code> UVM_ERROR。</li>
+<li>sequence 在 5 ms 内完成，无本 case 触发的 UVM_ERROR/FATAL。</li>
+<li>本 test 关闭 data_merge、digital_top、analog 和 chopper checker；不能据此宣称图像或模拟通路通过。UTC_FLAG 在本场景被 force，故这一项仅验证选择器到 TESTO_O1 的数字逻辑。</li>
+</ul>
+<h2>依据</h2>
+<p><code>HK1V11_top_20261204/tests/t_8b1lane_TEST13_TEST14/VERIFICATION_PLAN.md</code>、<code>t_8b1lane_TEST13_TEST14.sv</code> 和 <code>tb/chip_tb_top.sv</code>。计划说明以当前 testbench 实现为准；不是仿真结果。原 case、波形和注释不在本附件修改范围内。</p></main></body></html>

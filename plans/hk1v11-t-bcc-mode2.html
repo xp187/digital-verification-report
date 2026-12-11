@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_bcc_mode2 验证计划</title><style>body{max-width:920px;margin:24px auto;padding:0 18px;line-height:1.7;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#172033;background:#f6f8fb}header,main{background:white;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3}h1,h2,h3{color:#075fa6}table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:5px}pre{overflow:auto}</style></head><body><header><h1>t_bcc_mode2 · 验证计划</h1><p>来源：HK1V11_top_20261204/tests/t_bcc_mode2/t_bcc_mode2.sv</p><a href="hk1v11-t-bcc-mode2.md" download>下载 Markdown</a></header><main><h1>t_bcc_mode2 验证计划</h1>
+<h2>目标</h2>
+<p>验证单芯片 BCC 训练及缩短 BCC3 低电平时序后的应答和释放行为。</p>
+<h2>流程与检查</h2>
+<ol>
+<li>分配 SDID=21；以 EQ 步长 7 扫描，逐档发送 training packet 并请求训练结果，应用最后一档 EQ。</li>
+<li>将 PULLBCC_LOW_TIME 强制为 500，发送 Start Training。</li>
+<li>检查 BCC3 拉低延迟和持续时间：checker 配置均为 25 us，容差 10 us，高电平超时 35 us；核对应答 ID 与数据。</li>
+</ol>
+<h2>判定</h2>
+<p>按 BCC checker 的应答和脉冲时序判定，所有请求完成且无相关 UVM_ERROR/FATAL。该 sequence 没有调用训练后图像发送，不将图像比较计入本 case。</p></main></body></html>

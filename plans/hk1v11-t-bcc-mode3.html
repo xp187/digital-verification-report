@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_bcc_mode3 验证计划</title><style>body{max-width:920px;margin:24px auto;padding:0 18px;line-height:1.7;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#172033;background:#f6f8fb}header,main{background:white;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3}h1,h2,h3{color:#075fa6}table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:5px}pre{overflow:auto}</style></head><body><header><h1>t_bcc_mode3 · 验证计划</h1><p>来源：HK1V11_top_20261204/tests/t_bcc_mode3/t_bcc_mode3.sv</p><a href="hk1v11-t-bcc-mode3.md" download>下载 Markdown</a></header><main><h1>t_bcc_mode3 验证计划</h1>
+<h2>目标</h2>
+<p>验证 BCC3 持续低电平时的 AUTO_EQ_PERIOD 状态及释放后总线恢复。</p>
+<h2>流程与检查</h2>
+<ol>
+<li>初始化后分配 SDID=21，释放 APAD；100 us 内应观察到 rx_vcom_detect 上升。</li>
+<li>外部将 BCC3 持续拉低，检查总线进入低电平且 55 us 窗口内不发生异常变化。</li>
+<li>在 55 us 检查 AUTO_EQ_PERIOD=0；释放外部驱动 1 us 后，检查 BCC3 恢复高电平，停止 continuous CT。</li>
+</ol>
+<h2>判定与范围</h2>
+<p>上述检测失败时源码报 UVM_FATAL。该检查证明 55 us 采样点的状态，不单独测量精确触发时间；网页中有关“超时检测未证明”的描述是旧记录，实际执行以本次编译的源码版本为准。</p></main></body></html>

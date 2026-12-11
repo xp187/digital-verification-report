@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_8b1lane_TEST5_TEST6 验证计划</title><style>body{max-width:920px;margin:24px auto;padding:0 18px;line-height:1.7;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#172033;background:#f6f8fb}header,main{background:white;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3}h1,h2,h3{color:#075fa6}table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:5px}pre{overflow:auto}</style></head><body><header><h1>t_8b1lane_TEST5_TEST6 · 验证计划</h1><p>来源：HK1V11_top_20261204/tests/t_8b1lane_TEST5_TEST6/VERIFICATION_PLAN.md</p><a href="hk1v11-t-8b1lane-test5-test6.md" download>下载 Markdown</a></header><main><h1>TEST5、TEST6 引脚验证计划</h1>
+<h2>1. 验证目标</h2>
+<p>验证 TEST5、TEST6 输入到 AABB 选择逻辑的完整路径，检查四种 pin 组合对 STB_A 与 STB_B 间隔的影响，以及 pin 值与 AABB 寄存器值的逐位异或关系。参考现有 <code>t_8b1lane_AABB</code> 的帧配置和边沿间隔检查。</p>
+<h2>2. 功能依据</h2>
+<ul>
+<li>IO 表：TEST5 对应 <code>AABB_SEL[0]</code>，TEST6 对应 <code>AABB_SEL[1]</code>。</li>
+<li>当前 RTL：<code>R_AABB_ECO = R_AABB ^ AABB_SEL_I</code>；有效选择值 00、01、10、11 对应 STB_B 相对 STB_A 延迟 0、4、8、16 DCLK，IO 表分别描述为 0、8、16、32 packet。</li>
+<li>相关代码：<code>cmodel/test/HV2A31/HK1V11_digital_top/seperated_code/LINK_LOGIC.v</code>、<code>CHPI_SD_CTRL.v</code>，参考 <code>tests/t_8b1lane_AABB/aabb_checker.sv</code>。</li>
+</ul>
+<h2>3. 激励与环境准备</h2>
+<ul>
+<li>基于现有 AABB case，使用 3840×16 正常发图流程，保持链路 lock，确认 PORSD 和显示区有效，并保留原有数据 checker。</li>
+<li>当前 <code>tb/chip_tb_top.sv</code> 的 TEST5 和 TEST6 共接 <code>iodata0</code>。实现时为目标芯片的两个外部 pin 配置独立驱动信号，默认均为 0；确认实际编译的芯片顶层连接和 pad 极性。禁止通过驱动共享的 <code>iodata0</code> 影响其他 pin。</li>
+<li>在帧边界的安全时段切换输入；检查前等待 AABB 寄存器实际生效和 pin 路径稳定。CTRL_F 配置帧与观察帧的实际对应关系以环境时序为准，表中帧编号表示观察帧，不预设配置当帧立即生效。</li>
+<li>检查 <code>LSI_PRTECT</code> 等生效条件，非零寄存器测试需确认 <code>R_AABB</code> 的实际值。</li>
+</ul>
+<h2>4. 帧安排</h2>
+<p>共计划 12 个有效观察帧；前八帧遍历 pin，后四帧检查非零寄存器与 pin 的异或作用。</p>
+<table>
+<thead>
+<tr>
+<th>观察帧</th>
+<th>R_AABB</th>
+<th style="text-align: right;">TEST6</th>
+<th style="text-align: right;">TEST5</th>
+<th>期望 R_AABB_ECO</th>
+<th>STB_B 相对 STB_A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F0–F1</td>
+<td>00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>00</td>
+<td>0 DCLK，0 packet</td>
+</tr>
+<tr>
+<td>F2–F3</td>
+<td>00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>01</td>
+<td>4 DCLK，8 packet</td>
+</tr>
+<tr>
+<td>F4–F5</td>
+<td>00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>10</td>
+<td>8 DCLK，16 packet</td>
+</tr>
+<tr>
+<td>F6–F7</td>
+<td>00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>11</td>
+<td>16 DCLK，32 packet</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>01</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>01</td>
+<td>4 DCLK，8 packet</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>01</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>00</td>
+<td>0 DCLK，0 packet</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>10</td>
+<td>8 DCLK，16 packet</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>10</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>00</td>
+<td>0 DCLK，0 packet</td>
+</tr>
+</tbody>
+</table>
+<p>F8–F11 分别验证两位寄存器对选择值的影响，以及两个对应 pin 的翻转作用。若实际配置生效时间不足以在相邻观察帧稳定切换，应调整发送配置帧或增加过渡帧，保留表中全部有效检查。</p>
+<h2>5. 检查点</h2>
+<ol>
+<li>核对 TEST5、TEST6 实际引脚值和内部 <code>AABB_SEL_I[1:0]</code>，确认两位映射、极性及四种组合。</li>
+<li>核对生效的 <code>R_AABB[1:0]</code>；根据计划输入独立计算异或期望，检查 <code>R_AABB_ECO[1:0]</code>。</li>
+<li>参考现有 AABB checker，在 <code>R_BKDU=0</code> 的稳定显示区检查第 2–6 行，采样 <code>STB_A_PRE</code>、<code>STB_B_PRE</code>，检查对应上升沿和下降沿的 DCLK 间隔。0 DCLK 场景需同周期采样，确保同步边沿也能匹配。</li>
+<li>每个有效观察帧要求有 5 组上升沿和 5 组下降沿匹配；输入或被检查信号出现 X/Z、缺少边沿或间隔不符时报告错误。切换过程与配置未稳定阶段不计入有效检查。</li>
+<li>保留环境原有数据 checker；所有计划场景完成且无 UVM_ERROR/FATAL 才判 PASS。</li>
+</ol>
+<h2>6. 波形证据</h2>
+<p>记录 TEST5、TEST6、<code>AABB_SEL_I[1:0]</code>、<code>R_AABB[1:0]</code>、<code>R_AABB_ECO[1:0]</code>、<code>LSI_PRTECT</code>、<code>DCLK</code>、<code>R_BKDU</code>、<code>STB_A_PRE</code>、<code>STB_B_PRE</code>。分别保留四种 pin 组合及非零寄存器异或场景的波形，标出同向边沿间隔。</p>
+<h2>7. 状态</h2>
+<p>本文件为验证计划；尚未实现 case 和独立 pin 驱动，也未运行编译或仿真。实际 pad 路径、配置生效帧和测量时序需在服务器环境验证。</p></main></body></html>

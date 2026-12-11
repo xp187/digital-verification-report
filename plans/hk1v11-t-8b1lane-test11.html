@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_8b1lane_TEST11 验证计划</title><style>body{max-width:920px;margin:24px auto;padding:0 18px;line-height:1.7;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#172033;background:#f6f8fb}header,main{background:white;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3}h1,h2,h3{color:#075fa6}table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:5px}pre{overflow:auto}</style></head><body><header><h1>t_8b1lane_TEST11 · 验证计划</h1><p>来源：HK1V11_top_20261204/tests/t_8b1lane_TEST11/VERIFICATION_PLAN.md</p><a href="hk1v11-t-8b1lane-test11.md" download>下载 Markdown</a></header><main><h1>TEST11 / M_BCC 验证计划</h1>
+<h2>1. 验证目标</h2>
+<p>验证主芯片 TEST11 对 BCC 接收器 M 值选择的控制：TEST11 为 0 时选择自动计算值，为 1 时选择 <code>BCC_M[3:0]</code> 寄存器值；同时确认两种模式下 BCC 命令及应答能够正常工作。</p>
+<h2>2. 功能依据</h2>
+<ul>
+<li><code>TEST11</code> 对应数字输入 <code>M_BCC_I</code>，经数字逻辑传至 BCC 接收器的 <code>M_BCC</code>。</li>
+<li><code>BCC_M[3:0]</code> 位于 I2C 地址 <code>0x93[3:0]</code>，RTL 输出默认值为 <code>2</code>，输出受 <code>LSI_PRTECT</code> 控制。</li>
+<li>接收器自动值为 <code>max(2 * boe_bcc_prescale_low - boe_bcc_prescale, 0)</code>，手动值来自 <code>BCC_M</code>；所选值用于上升沿后的 <code>sample_mask_cnt</code> 计算。</li>
+<li>依据本地 <code>LINK_LOGIC.v</code>、<code>LINK_PANEL_CTRL.v</code>、<code>bcc_ctrl/boe_rx_bcc_decoder.v</code> 及 <code>LC_CPUWR.v</code>。编译服务器所用 RTL 版本和模拟宏路径需与本地核对。</li>
+</ul>
+<h2>3. 环境与配置</h2>
+<ul>
+<li>使用 <code>t_bcc_mode1</code> 的 BCC agent、scoreboard 和复位流程，不发送图像；主芯片 TEST11 通过 <code>test11_drive</code> / <code>test11_pin</code> 独立驱动，其他芯片仍保持原有连接。</li>
+<li>等待 350 us 后，通过 I2C 对设备 <code>0x62</code> 的 <code>0xF0/0xF1</code> 写入 <code>0x5A/0xA5</code>，再对设备 <code>0x70</code> 的 <code>0x30</code> 写入 <code>0x72</code>，打开寄存器配置通路。</li>
+<li>向 <code>0x93</code> 写入 <code>0x02</code>；手动模式测试前根据当时自动值选择 <code>2</code> 或 <code>3</code> 并写回，以便切换时两条来源可区分。</li>
+<li>沿用 BCC 环境的实际引脚及应答检查，不强制数字 <code>M_BCC_I</code>。若模拟宏未将 TEST11 传至数字输入，case 应报错，此时不能声称已经覆盖完整 pin 通路。</li>
+</ul>
+<h2>4. 测试流程与检查点</h2>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>激励</th>
+<th>检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>TEST11=0，配置 <code>BCC_M=2</code></td>
+<td>数字输入为 0；所选 M 与 RTL 自动计算值一致。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>自动模式下分配 SD ID <code>10101</code>，发送 EQ=2</td>
+<td>复用 BCC scoreboard 检查 ID 分配应答和 EQ 应答；命令结束后再次检查自动值选择。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>依据步骤 2 后的自动值设置 <code>BCC_M=2</code> 或 <code>3</code>，切换 TEST11=1</td>
+<td>数字输入为 1；BCC 解码器收到写入的 <code>BCC_M</code>，所选 M 等于该值。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>手动模式下发送 EQ=4</td>
+<td>检查 EQ 应答，命令结束后再次检查手动值选择；最后将 TEST11 恢复为 0。</td>
+</tr>
+</tbody>
+</table>
+<p>每次切换后等待 1 us 再采样。case 在命令前后离散采样选择值，并未持续监测命令期间所有时钟周期；自动模式目前比较 RTL 输出与其内部自动计算结果，并非独立重算公式。</p>
+<h2>5. 判定与波形</h2>
+<ul>
+<li>完成全部步骤，pin 传递、寄存器值、M 来源及 BCC 应答均正确，且无 <code>UVM_ERROR</code> / <code>UVM_FATAL</code>，判定 PASS。</li>
+<li>建议观察 <code>TEST11</code>、<code>test11_drive</code>、<code>M_BCC_I</code>、<code>M_BCC</code>、<code>BCC_M[3:0]</code>、<code>boe_bcc_prescale_low</code>、<code>boe_bcc_prescale</code>、<code>boe_bcc_prescale_low_high_delta_t</code>、<code>boe_bcc_prescale_low_high_delta</code>、<code>sample_mask_cnt</code> 和 BCC 总线。</li>
+</ul>
+<h2>6. 当前状态</h2>
+<p>case 已生成并登记回归；本地仅完成 Python 语法、安装和重复安装检查，尚未完成 VCS/UVM 编译及仿真。模拟宏的 TEST11 通路、I2C 生效和两种模式的 BCC 实际应答均需服务器确认。</p></main></body></html>

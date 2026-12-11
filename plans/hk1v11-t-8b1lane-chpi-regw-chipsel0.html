@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t_8b1lane_chpi_regw_chipsel0 · Verification plan</title><style>:root{font-family:system-ui,"Microsoft YaHei",sans-serif}body{max-width:920px;margin:24px auto;padding:0 18px 60px;line-height:1.7;color:#172033;background:#f6f8fb}header,main{background:#fff;border:1px solid #dce4ed;border-radius:10px;padding:18px 24px;margin:12px 0}header{background:#e8f5f3;border-color:#a7ceca}h1,h2,h3{line-height:1.4;color:#075fa6}a.button{display:inline-block;background:#17615d;color:#fff;text-decoration:none;padding:6px 12px;border-radius:6px}pre{overflow:auto;background:#edf2f7;padding:12px;border-radius:6px}code{font-family:Consolas,monospace}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #cbd5e1;padding:5px 9px;text-align:left}li{margin:.25em 0}</style></head><body><header><h1>t_8b1lane_chpi_regw_chipsel0 · 验证计划附件</h1><p>来源：tests/t_8b1lane_chpi_regw_chipsel0/t_8b1lane_chpi_regw_chipsel0.sv; cfg_frame_all_checks_chip0.sv; cfg_frame_get_cfg_val_chip0.sv</p><a class="button" href="hk1v11-t-8b1lane-chpi-regw-chipsel0.md" download="t_8b1lane_chpi_regw_chipsel0_VERIFICATION_PLAN.md">下载 Markdown</a></header><main><h1>t_8b1lane_chpi_regw_chipsel0 验证计划</h1>
+<h2>验证目标</h2>
+<p>验证 CHIP_SEL=0 场景下，通过 CHPI 配置帧写入的寄存器值与 chip0 的寄存器映射/配置值一致。</p>
+<h2>激励与检查</h2>
+<ol>
+<li>使用 case 已有 <code>cfg_frame*.txt</code> 和 CHPI sequence 完成配置，不更改原配置帧顺序。</li>
+<li>执行 <code>cfg_frame_all_checks_chip0.sv</code> 中定义的信号检查，由 <code>cfg_frame_get_cfg_val_chip0.sv</code> 读取实际配置值。</li>
+<li>每项比较 <code>get_cfg_val(sig_name)</code> 与该帧期望值；不一致时报 <code>CHPI REGW CHECK</code> UVM_ERROR。</li>
+</ol>
+<h2>通过判据与范围</h2>
+<p>所有生成的 chip0 配置检查均匹配，且仿真无相关 UVM_ERROR/FATAL。此 case 关闭 data_merge、digital_top、chopper、analog checker，因此该附件只描述寄存器写入检查，不代表图像/模拟数据路径已覆盖。具体字段与期望值以 case 配置帧及同目录生成检查文件为准。</p>
+<h2>依据</h2>
+<p><code>tests/t_8b1lane_chpi_regw_chipsel0/t_8b1lane_chpi_regw_chipsel0.sv</code> 及其 include 文件。附件不改变 case、波形或注释。</p></main></body></html>
